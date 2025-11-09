@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texto Mágico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .input-section {
+            margin-bottom: 30px;
+        }
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .output-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 150px;
+        }
+        .output-title {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .magic-text {
+            font-size: 20px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+        .vowel {
+            text-transform: uppercase;
+            color: #e83e8c;
+            animation: pulse 1.5s infinite;
+        }
+        .consonant {
+            text-transform: lowercase;
+            color: #333;
+        }
+        .number {
+            color: #2196F3;
+            font-weight: bold;
+            animation: bounce 1s infinite;
+        }
+        .space {
+            display: inline-block;
+            width: 0.3em;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Texto Mágico</h1>
+        <p class="description">
+            Escribe algo y observa la magia: vocales en mayúscula (rosa), 
+            consonantes en minúscula (negro), números en azul con animación
+        </p>
+        
+        <div class="input-section">
+            <textarea 
+                id="textInput" 
+                placeholder="Escribe algo aquí... Prueba con 'Hola Mundo 123'"
+            ></textarea>
+        </div>
+        
+        <div class="output-section">
+            <div class="output-title">Resultado Mágico:</div>
+            <div class="magic-text" id="magicText">
+                <span style="color: #999; font-style: italic;">Tu texto aparecerá aquí...</span>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #e83e8c;"></div>
+                <span>Vocales (MAYÚSCULA)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #333;"></div>
+                <span>Consonantes (minúscula)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #2196F3;"></div>
+                <span>Números</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const textInput = document.getElementById('textInput');
+        const magicText = document.getElementById('magicText');
+
+        const vowels = 'aeiouáéíóúAEIOUÁÉÍÓÚ';
+
+        function transformText() {
+            const text = textInput.value;
+            
+            if (text.trim() === '') {
+                magicText.innerHTML = '<span style="color: #999; font-style: italic;">Tu texto aparecerá aquí...</span>';
+                return;
+            }
+            
+            let result = '';
+            
+            for (let char of text) {
+                if (char === ' ') {
+                    result += '<span class="space"> </span>';
+                } else if (vowels.includes(char)) {
+                    result += `<span class="vowel">${char.toUpperCase()}</span>`;
+                } else if (/[a-záéíóúñ]/i.test(char)) {
+                    result += `<span class="consonant">${char.toLowerCase()}</span>`;
+                } else if (/[0-9]/.test(char)) {
+                    result += `<span class="number">${char}</span>`;
+                } else {
+                    result += `<span>${char}</span>`;
+                }
+            }
+            
+            magicText.innerHTML = result;
+        }
+
+        textInput.addEventListener('input', transformText);
+
+        textInput.value = 'Hola Mundo 123';
+        transformText();
+    </script>
+</body>
+</html>

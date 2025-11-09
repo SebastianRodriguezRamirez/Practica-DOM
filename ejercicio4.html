@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: background 1s ease;
+        }
+        body.morning {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+        }
+        body.afternoon {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        body.evening {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        body.night {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        }
+        .clock-container {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 60px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .time {
+            font-size: 6em;
+            color: white;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .date {
+            font-size: 1.5em;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 10px;
+        }
+        .period {
+            font-size: 1.2em;
+            color: rgba(255,255,255,0.8);
+            font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .time {
+                font-size: 3em;
+            }
+            .clock-container {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="time" id="time">00:00:00</div>
+        <div class="date" id="date">Cargando...</div>
+        <div class="period" id="period"></div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('es-ES', options);
+            
+            const hour = now.getHours();
+            let period = '';
+            let timeClass = '';
+            
+            if (hour >= 6 && hour < 12) {
+                period = 'Buenos días ☀️';
+                timeClass = 'morning';
+            } else if (hour >= 12 && hour < 18) {
+                period = 'Buenas tardes 🌤️';
+                timeClass = 'afternoon';
+            } else if (hour >= 18 && hour < 21) {
+                period = 'Buenas tardes 🌆';
+                timeClass = 'evening';
+            } else {
+                period = 'Buenas noches 🌙';
+                timeClass = 'night';
+            }
+            
+            document.getElementById('period').textContent = period;
+            document.body.className = timeClass;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

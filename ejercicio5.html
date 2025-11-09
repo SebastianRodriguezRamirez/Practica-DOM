@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Clic Rápido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .hud {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .hud-item {
+            text-align: center;
+        }
+        .hud-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .hud-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        #gameArea {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        .target {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .target:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.6);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+        .modal.active {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+        .modal h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        .modal p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #666;
+        }
+        .btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="hud">
+        <div class="hud-item">
+            <div class="hud-label">Puntos</div>
+            <div class="hud-value" id="score">0</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">Tiempo</div>
+            <div class="hud-value" id="timer">30</div>
+        </div>
+    </div>
+
+    <div id="gameArea"></div>
+
+    <div class="modal" id="startModal">
+        <h2>🎯 Juego de Clic Rápido</h2>
+        <p>Haz clic en los objetivos lo más rápido posible.<br>¡Tienes 30 segundos!</p>
+        <button class="btn" onclick="startGame()">Iniciar Juego</button>
+    </div>
+
+    <div class="modal" id="endModal">
+        <h2>🏆 ¡Juego Terminado!</h2>
+        <p>Tu puntuación final: <strong id="finalScore">0</strong></p>
+        <button class="btn" onclick="restartGame()">Jugar de Nuevo</button>
+    </div>
+
+    <script>
+        let score = 0;
+        let timeLeft = 30;
+        let gameActive = false;
+        let timerInterval;
+        let target;
+
+        document.getElementById('startModal').classList.add('active');
+
+        function startGame() {
+            document.getElementById('startModal').classList.remove('active');
+            score = 0;
+            timeLeft = 30;
+            gameActive = true;
+            updateScore();
+            updateTimer();
+            spawnTarget();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function spawnTarget() {
+            if (!gameActive) return;
+            
+            if (target) target.remove();
+            
+            target = document.createElement('div');
+            target.className = 'target';
+            target.textContent = '🎯';
+            
+            const maxX = window.innerWidth - 80;
+            const maxY = window.innerHeight - 150;
+            const x = Math.random() * maxX + 20;
+            const y = Math.random() * maxY + 100;
+            
+            target.style.left = x + 'px';
+            target.style.top = y + 'px';
+            
+            target.onclick = () => {
+                score++;
+                updateScore();
+                spawnTarget();
+            };
+            
+            document.getElementById('gameArea').appendChild(target);
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+        }
+
+        function updateTimer() {
+            document.getElementById('timer').textContent = timeLeft;
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            if (target) target.remove();
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('endModal').classList.add('active');
+        }
+
+        function restartGame() {
+            document.getElementById('endModal').classList.remove('active');
+            startGame();
+        }
+    </script>
+</body>
+</html>

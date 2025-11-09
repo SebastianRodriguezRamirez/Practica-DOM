@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Desplegable Dinámico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .menu-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .menu {
+            list-style: none;
+        }
+        .menu-item {
+            margin-bottom: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+        .menu-item:hover {
+            background: #e9ecef;
+        }
+        .menu-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            font-weight: 600;
+            color: #333;
+        }
+        .menu-header:hover {
+            color: #667eea;
+        }
+        .menu-icon {
+            transition: transform 0.3s;
+            font-size: 20px;
+        }
+        .menu-item.active .menu-icon {
+            transform: rotate(180deg);
+        }
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: white;
+        }
+        .menu-item.active .submenu {
+            max-height: 500px;
+            padding: 10px 0;
+        }
+        .submenu-item {
+            padding: 12px 20px 12px 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #666;
+        }
+        .submenu-item:hover {
+            background: #f0f4f8;
+            color: #667eea;
+            padding-left: 45px;
+        }
+        .submenu-item::before {
+            content: '→';
+            margin-right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .submenu-item:hover::before {
+            opacity: 1;
+        }
+        .badge {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <h1>📋 Menú Dinámico</h1>
+        
+        <ul class="menu">
+            <li class="menu-item">
+                <div class="menu-header" onclick="toggleMenu(this)">
+                    <span>🏠 Inicio</span>
+                    <span class="menu-icon">▼</span>
+                </div>
+                <div class="submenu">
+                    <div class="submenu-item" onclick="selectOption(this)">Dashboard</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Estadísticas</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Reportes</div>
+                </div>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-header" onclick="toggleMenu(this)">
+                    <span>👥 Usuarios <span class="badge">12</span></span>
+                    <span class="menu-icon">▼</span>
+                </div>
+                <div class="submenu">
+                    <div class="submenu-item" onclick="selectOption(this)">Ver todos</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Agregar nuevo</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Permisos</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Roles</div>
+                </div>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-header" onclick="toggleMenu(this)">
+                    <span>📦 Productos</span>
+                    <span class="menu-icon">▼</span>
+                </div>
+                <div class="submenu">
+                    <div class="submenu-item" onclick="selectOption(this)">Inventario</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Categorías</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Proveedores</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Ofertas</div>
+                </div>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-header" onclick="toggleMenu(this)">
+                    <span>⚙️ Configuración</span>
+                    <span class="menu-icon">▼</span>
+                </div>
+                <div class="submenu">
+                    <div class="submenu-item" onclick="selectOption(this)">General</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Seguridad</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Notificaciones</div>
+                    <div class="submenu-item" onclick="selectOption(this)">API</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Integraciones</div>
+                </div>
+            </li>
+
+            <li class="menu-item">
+                <div class="menu-header" onclick="toggleMenu(this)">
+                    <span>📊 Análisis <span class="badge">New</span></span>
+                    <span class="menu-icon">▼</span>
+                </div>
+                <div class="submenu">
+                    <div class="submenu-item" onclick="selectOption(this)">Ventas</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Tráfico</div>
+                    <div class="submenu-item" onclick="selectOption(this)">Conversiones</div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        function toggleMenu(header) {
+            const menuItem = header.parentElement;
+            const wasActive = menuItem.classList.contains('active');
+            
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (!wasActive) {
+                menuItem.classList.add('active');
+            }
+        }
+
+        function selectOption(option) {
+            document.querySelectorAll('.submenu-item').forEach(item => {
+                item.style.background = '';
+            });
+            
+            option.style.background = '#e7f3ff';
+            
+            setTimeout(() => {
+                option.style.background = '';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
